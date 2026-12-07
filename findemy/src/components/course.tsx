@@ -1,11 +1,22 @@
+import { Course as CourseType } from "@/src/types/course.type";
+
 type CourseProps = {
-  name: string;
+  course: CourseType;
 };
 
-export default function Course({ name }: CourseProps) {
+export default function Course({ course }: CourseProps) {
   return (
     <div className="rounded-lg border border-gray-200 bg-white p-5 shadow-sm">
-      <h2 className="text-lg font-bold">{name}</h2>
+      <h2 className="text-lg font-bold">{course.title}</h2>
+      <p className="text-sm text-gray-500">By {course.instructor}</p>
+      <p className="mt-2 text-sm text-gray-700">{course.description}</p>
+
+      <div className="mt-4 flex items-center justify-between">
+        <span className="text-sm">
+          ⭐ {course.rating} · 👍 {course.likes}
+        </span>
+        <span className="text-lg font-bold">₹{course.price}</span>
+      </div>
     </div>
   );
 }
