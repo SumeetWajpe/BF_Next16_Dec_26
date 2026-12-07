@@ -16,33 +16,34 @@ export default async function CourseDetails({ params }: CourseDetailsProps) {
   }
 
   return (
-    <div className="mt-4 overflow-hidden rounded-lg border border-gray-200 bg-white shadow-sm">
-      <Image
-        src={course.imageUrl}
-        alt={course.title}
-        width={1280}
-        height={720}
-        className="h-72 w-full object-cover"
-      />
+    <div className="mt-4 flex flex-col gap-8 rounded-lg border border-gray-200 bg-white p-6 shadow-sm md:flex-row">
+      <div className="md:w-[70%]">
+        <Image
+          src={course.imageUrl}
+          alt={course.title}
+          width={1280}
+          height={720}
+          className="h-[70vh] w-full rounded-lg object-cover"
+        />
+      </div>
 
-      <div className="space-y-4 p-8">
+      <div className="flex flex-col space-y-4 md:w-[30%]">
         <h1 className="text-3xl font-bold">{course.title}</h1>
         <p className="text-gray-500">By {course.instructor}</p>
-        <p className="text-gray-700">{course.description}</p>
 
         <div className="flex items-center gap-4">
           <span>⭐ {course.rating}</span>
           <LikeButton initialLikes={course.likes} />
         </div>
 
-        <div className="flex items-center gap-4 border-t border-gray-200 pt-4">
+        <p className="text-gray-700">{course.description}</p>
+
+        <div className="mt-auto flex items-center gap-4 border-t border-gray-200 pt-4">
           <span className="text-3xl font-bold">₹{course.price}</span>
           <button className="rounded bg-purple-700 px-6 py-3 font-bold text-white hover:bg-purple-800">
             Buy now
           </button>
         </div>
-
-        {course.description}
       </div>
     </div>
   );

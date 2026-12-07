@@ -22,7 +22,6 @@ export default function Course({ course }: CourseProps) {
       <div className="p-5">
         <h2 className="text-lg font-bold">{course.title}</h2>
         <p className="text-sm text-gray-500">By {course.instructor}</p>
-        <p className="mt-2 text-sm text-gray-700">{course.description}</p>
 
         <div className="mt-4 flex items-center justify-between">
           <div className="flex items-center gap-3">

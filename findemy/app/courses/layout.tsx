@@ -1,28 +1,17 @@
 import { courses } from "@/src/data/course.data";
-import Link from "next/link";
+import CourseNav from "@/src/components/coursenav";
 
-export default function CoursesLayout({ children }: LayoutProps<"/">) {
+export default function CoursesLayout({ children }: LayoutProps<"/courses">) {
   return (
-    <div>
-      <div className="mx-auto flex max-w-6xl gap-8 p-8">
-        <aside className="w-56 shrink-0">
-          <h2 className="mb-3 font-bold">All courses</h2>
-          <ul className="space-y-2 text-sm">
-            {courses.map(course => (
-              <li key={course.id}>
-                <Link
-                  href={`/courses/details/${course.id}`}
-                  className="hover:text-purple-700"
-                >
-                  {course.title}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </aside>
+    <div className="flex min-h-screen w-full">
+      <aside className="sticky top-0 h-screen w-64 shrink-0 overflow-y-auto border-r border-gray-200 bg-gray-50 px-4 py-6">
+        <h2 className="mb-4 px-3 text-xs font-semibold uppercase tracking-wider text-gray-500">
+          All courses
+        </h2>
+        <CourseNav courses={courses.map(({ id, title }) => ({ id, title }))} />
+      </aside>
 
-        <div className="flex-1">{children}</div>
-      </div>
+      <main className="flex-1 px-8 py-6">{children}</main>
     </div>
   );
 }
