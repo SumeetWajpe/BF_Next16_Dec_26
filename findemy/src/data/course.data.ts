@@ -9,6 +9,7 @@ export const courses: Course[] = [
     instructor: "Anita Rao",
     price: 499,
     description: "Learn the App Router, pages, layouts and Server Components.",
+    imageUrl: "https://picsum.photos/seed/nextjs/640/360",
   },
   {
     id: 2,
@@ -19,6 +20,7 @@ export const courses: Course[] = [
     price: 399,
     description:
       "Types, interfaces and generics explained with simple examples.",
+    imageUrl: "https://picsum.photos/seed/typescript/640/360",
   },
   {
     id: 3,
@@ -28,5 +30,6 @@ export const courses: Course[] = [
     instructor: "Sneha Kulkarni",
     price: 299,
     description: "Build clean, responsive layouts using utility classes.",
+    imageUrl: "https://picsum.photos/seed/tailwind/640/360",
   },
 ];

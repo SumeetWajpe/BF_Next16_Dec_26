@@ -6,4 +6,5 @@ export interface Course {
   instructor: string;
   price: number;
   description: string;
+  imageUrl: string;
 }
