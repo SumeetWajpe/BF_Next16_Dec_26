@@ -1,3 +1,4 @@
+import CourseDetails from "@/src/components/coursedetails";
 import { courses } from "@/src/data/course.data";
 import { Suspense } from "react";
 
@@ -10,12 +11,15 @@ export function generateStaticParams() {
 export default async function CourseDetailsPage({
   params,
 }: PageProps<"/courses/details/[id]">) {
-  const { id } = await params;
   return (
     <div>
       <Suspense fallback={<p>Loading coursedetails..</p>}>
-        <h2>Course Details - {id} goes here..</h2>
+        <CourseDetails params={params} />
       </Suspense>
     </div>
   );
 }
+
+// category/development
+// category/development/web-dev
+// category/development/mobile/portrait
