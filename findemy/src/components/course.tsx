@@ -1,5 +1,6 @@
 import { Course as CourseType } from "@/src/types/course.type";
 import Image from "next/image";
+import LikesButton from "./likesbutton";
 type CourseProps = {
   course: CourseType;
 };
@@ -19,9 +20,8 @@ export default function Course({ course }: CourseProps) {
       <p className="mt-2 text-sm text-gray-700">{course.description}</p>
 
       <div className="mt-4 flex items-center justify-between">
-        <span className="text-sm">
-          ⭐ {course.rating} · 👍 {course.likes}
-        </span>
+        <span className="text-sm">⭐ {course.rating}</span>
+        <LikesButton initialLikes={course.likes} />
         <span className="text-lg font-bold">₹{course.price}</span>
       </div>
     </div>
