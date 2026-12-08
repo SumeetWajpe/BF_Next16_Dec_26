@@ -1,3 +1,4 @@
+import Backbutton from "@/src/components/backbutton";
 import Link from "next/link";
 import React from "react";
 
@@ -12,7 +13,12 @@ export default function AuthLayout({
         Findemy
       </Link>
 
-      {children}
+      <div className="w-full max-w-sm rounded-lg border border-gray-200 bg-white p-8 shadow-sm">
+        <div className="mb-4">
+          <Backbutton />
+        </div>
+        {children}
+      </div>
     </div>
   );
 }
