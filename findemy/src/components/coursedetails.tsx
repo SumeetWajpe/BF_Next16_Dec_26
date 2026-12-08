@@ -9,7 +9,7 @@ type CourseDetailsProps = {
 
 export default async function CourseDetails({ params }: CourseDetailsProps) {
   const { id } = await params;
-  const course = courses.find(c => c.id === Number(id));
+  const course = courses.find(c => c.id === id);
 
   if (!course) {
     notFound();

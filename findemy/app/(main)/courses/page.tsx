@@ -1,12 +1,10 @@
-import Course from "@/src/components/course";
-import { courses } from "@/src/data/course.data";
+import CourseList from "@/src/components/courselist";
+import { Suspense } from "react";
 
 export default function ListOfCourses() {
   return (
-    <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-      {courses.map(course => (
-        <Course key={course.id} course={course} />
-      ))}
-    </div>
+    <Suspense fallback={<p>Loading...</p>}>
+      <CourseList />
+    </Suspense>
   );
 }
