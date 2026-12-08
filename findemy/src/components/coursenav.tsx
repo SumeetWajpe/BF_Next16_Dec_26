@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 type CourseNavProps = {
-  courses: { id: number; title: string }[];
+  courses: { id: string; title: string }[];
 };
 
 export default function CourseNav({ courses }: CourseNavProps) {

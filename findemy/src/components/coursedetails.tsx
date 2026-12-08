@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { notFound } from "next/navigation";
-import { courses } from "@/src/data/course.data";
 import LikeButton from "./likesbutton";
+import { getCourseById } from "../services/course.service";
 
 type CourseDetailsProps = {
   params: Promise<{ id: string }>;
@@ -9,7 +9,7 @@ type CourseDetailsProps = {
 
 export default async function CourseDetails({ params }: CourseDetailsProps) {
   const { id } = await params;
-  const course = courses.find(c => c.id === id);
+  const course = await getCourseById(id);
 
   if (!course) {
     notFound();

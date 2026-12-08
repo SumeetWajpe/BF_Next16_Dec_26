@@ -1,5 +1,6 @@
-import { courses } from "@/src/data/course.data";
 import CourseNav from "@/src/components/coursenav";
+import CourseSidebar from "@/src/components/coursesidebar";
+import { Suspense } from "react";
 
 export default function CoursesLayout({ children }: LayoutProps<"/courses">) {
   return (
@@ -8,7 +9,11 @@ export default function CoursesLayout({ children }: LayoutProps<"/courses">) {
         <h2 className="mb-4 px-3 text-xs font-semibold uppercase tracking-wider text-gray-500">
           All courses
         </h2>
-        <CourseNav courses={courses.map(({ id, title }) => ({ id, title }))} />
+        <Suspense
+          fallback={<p className="px-3 text-sm text-gray-500">Loading...</p>}
+        >
+          <CourseSidebar />
+        </Suspense>
       </aside>
 
       <main className="flex-1 px-8 py-6">{children}</main>
