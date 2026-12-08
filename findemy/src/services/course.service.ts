@@ -1,3 +1,4 @@
+import { resolve } from "path";
 import { Course } from "../types/course.type";
 
 const API_URL = "http://localhost:3030";
@@ -7,6 +8,7 @@ export async function getCourses(): Promise<Course[]> {
   // fetch(url)
   //if(res-> ok) return json()
 
+  await new Promise(resolve => setTimeout(resolve, 2000));
   const res = await fetch(`${API_URL}/courses`);
   if (!res.ok) {
     throw new Error("Failed to fetch courses !");
