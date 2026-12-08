@@ -1,6 +1,7 @@
 import { buttonVariants } from "@/components/ui/button";
 import Link from "next/link";
 import React from "react";
+import { ToggleTheme } from "./toggletheme";
 
 export default function Header() {
   return (
@@ -23,12 +24,10 @@ export default function Header() {
         >
           Sign in
         </Link>
-        <Link
-          href="/signup"
-          className={buttonVariants({ variant: "secondary" })}
-        >
+        <Link href="/signup" className={buttonVariants()}>
           Sign up
         </Link>
+        <ToggleTheme />
       </div>
     </nav>
   );
