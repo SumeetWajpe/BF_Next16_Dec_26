@@ -8,7 +8,7 @@ type CourseProps = {
 
 export default function Course({ course }: CourseProps) {
   return (
-    <div className="overflow-hidden rounded-lg border border-gray-200 bg-white shadow-sm">
+    <div className="overflow-hidden rounded-lg border border-gray-200 bg-card text-card-foreground shadow-sm">
       <Link href={"/courses/details/" + course.id}>
         <Image
           src={course.imageUrl}

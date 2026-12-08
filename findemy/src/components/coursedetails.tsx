@@ -16,7 +16,7 @@ export default async function CourseDetails({ params }: CourseDetailsProps) {
   }
 
   return (
-    <div className="mt-4 flex flex-col gap-8 rounded-lg border border-gray-200 bg-white p-6 shadow-sm md:flex-row">
+    <div className="mt-4 flex flex-col gap-8 rounded-lg border border-gray-200 bg-card text-card-foreground p-6 shadow-sm md:flex-row">
       <div className="md:w-[70%]">
         <Image
           src={course.imageUrl}
@@ -36,7 +36,7 @@ export default async function CourseDetails({ params }: CourseDetailsProps) {
           <LikeButton initialLikes={course.likes} />
         </div>
 
-        <p className="text-gray-700">{course.description}</p>
+        <p className="text-card-foreground">{course.description}</p>
 
         <div className="mt-auto flex items-center gap-4 border-t border-gray-200 pt-4">
           <span className="text-3xl font-bold">₹{course.price}</span>
