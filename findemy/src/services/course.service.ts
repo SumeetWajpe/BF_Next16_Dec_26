@@ -8,7 +8,7 @@ export async function getCourses(): Promise<Course[]> {
   // fetch(url)
   //if(res-> ok) return json()
 
-  await new Promise(resolve => setTimeout(resolve, 2000));
+  // await new Promise(resolve => setTimeout(resolve, 2000)); // Just depicting skeleton
   const res = await fetch(`${API_URL}/courses`);
   if (!res.ok) {
     throw new Error("Failed to fetch courses !");
