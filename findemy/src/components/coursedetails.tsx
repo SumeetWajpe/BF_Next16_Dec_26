@@ -33,7 +33,7 @@ export default async function CourseDetails({ params }: CourseDetailsProps) {
 
         <div className="flex items-center gap-4">
           <span>⭐ {course.rating}</span>
-          <LikeButton initialLikes={course.likes} />
+          <LikeButton initialLikes={course.likes} courseId={course.id} />
         </div>
 
         <p className="text-card-foreground">{course.description}</p>

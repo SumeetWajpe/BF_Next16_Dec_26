@@ -1,7 +1,7 @@
 {
   "courses": [
     {
-      "id": 1,
+      "id": "1",
       "title": "Next.js 16 for Beginners",
       "rating": 4.7,
       "likes": 1200,
@@ -11,17 +11,17 @@
       "imageUrl": "https://picsum.photos/seed/nextjs/640/360"
     },
     {
-      "id": 2,
+      "id": "2",
       "title": "TypeScript Essentials",
       "rating": 4.6,
-      "likes": 950,
+      "likes": 952,
       "instructor": "Rahul Mehta",
       "price": 399,
       "description": "TypeScript adds a type system on top of JavaScript so you can catch mistakes before your code ever runs. This course explains the essentials in plain language with short, practical examples. You will start with basic types, type inference and union types, then move on to interfaces and type aliases for describing the shape of your data. We look at functions, optional and default parameters, and how to type arrays and objects safely. Generics are introduced gradually, so you understand why they exist before writing your own. You will also learn about narrowing, utility types such as Partial and Pick, and how to configure tsconfig for a real project. Finally, we apply everything to a React codebase, so you leave ready to use TypeScript in your daily work.",
       "imageUrl": "https://picsum.photos/seed/typescript/640/360"
     },
     {
-      "id": 3,
+      "id": "3",
       "title": "Tailwind CSS Crash Course",
       "rating": 4.5,
       "likes": 780,
@@ -31,7 +31,7 @@
       "imageUrl": "https://picsum.photos/seed/tailwind/640/360"
     },
     {
-      "id": 4,
+      "id": "4",
       "title": "React Hooks in Depth",
       "rating": 4.8,
       "likes": 1100,
@@ -41,7 +41,7 @@
       "imageUrl": "https://picsum.photos/seed/reacthooks/640/360"
     },
     {
-      "id": 5,
+      "id": "5",
       "title": "Node.js and REST APIs",
       "rating": 4.6,
       "likes": 870,
@@ -50,5 +50,6 @@
       "description": "Learn how to build reliable back-end services with Node.js and design REST APIs that front-end applications can depend on. The course starts with how Node.js works, including the event loop, modules and asynchronous code with promises and async/await. You will then create an API using Express, defining routes, handling requests and responses, and organising code into controllers and services. We cover validating input, returning helpful error messages, and using proper HTTP status codes. You will connect the API to a database, add authentication with JSON Web Tokens, and protect routes with middleware. Testing, logging and environment configuration are explained so your service is ready for production. By the end, you will have built and deployed a complete API for a course catalogue that you can connect to any front end.",
       "imageUrl": "https://picsum.photos/seed/nodeapi/640/360"
     }
-  ]
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
 }

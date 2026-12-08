@@ -1,21 +1,25 @@
 "use client";
 
 import { useState } from "react";
+import { updateLikes } from "../actions/course.action";
 
 type LikeButtonProps = {
+  courseId: string;
   initialLikes: number;
 };
-export default function LikesButton({ initialLikes }: LikeButtonProps) {
+export default function LikesButton({
+  courseId,
+  initialLikes,
+}: LikeButtonProps) {
   const [likes, setLikes] = useState(initialLikes);
   const [liked, setLiked] = useState(false);
 
-  function handleClick() {
-    if (liked) {
-      setLikes(likes - 1);
-    } else {
-      setLikes(likes + 1);
-    }
+  async function handleClick() {
+    const newLikes = liked ? likes - 1 : likes + 1;
+    setLikes(newLikes);
     setLiked(!liked);
+
+    await updateLikes(courseId, newLikes);
   }
   return (
     <div>

@@ -26,7 +26,7 @@ export default function Course({ course }: CourseProps) {
         <div className="mt-4 flex items-center justify-between">
           <div className="flex items-center gap-3">
             <span className="text-sm">⭐ {course.rating}</span>
-            <LikesButton initialLikes={course.likes} />
+            <LikesButton initialLikes={course.likes} courseId={course.id} />
           </div>
           <span className="text-lg font-bold">₹{course.price}</span>
         </div>
