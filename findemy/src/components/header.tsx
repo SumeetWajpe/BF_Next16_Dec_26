@@ -1,3 +1,4 @@
+import { buttonVariants } from "@/components/ui/button";
 import Link from "next/link";
 import React from "react";
 
@@ -24,7 +25,7 @@ export default function Header() {
         </Link>
         <Link
           href="/signup"
-          className="rounded bg-purple-700 px-4 py-1.5 text-sm font-bold text-white hover:bg-purple-800"
+          className={buttonVariants({ variant: "secondary" })}
         >
           Sign up
         </Link>
@@ -32,3 +33,6 @@ export default function Header() {
     </nav>
   );
 }
+
+// className =
+//   "rounded bg-purple-700 px-4 py-1.5 text-sm font-bold text-white hover:bg-purple-800";

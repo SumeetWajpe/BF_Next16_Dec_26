@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 
 export default function Backbutton() {
   const router = useRouter();
+
   function handleBack() {
     if (window.history.length > 1) {
       router.back();
