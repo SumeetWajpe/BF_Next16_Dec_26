@@ -1,5 +1,5 @@
-import Link from 'next/link';
-import React from 'react'
+import Link from "next/link";
+import React from "react";
 
 export default function Header() {
   return (
@@ -15,6 +15,20 @@ export default function Header() {
       <Link href="/">Home</Link>
       <Link href="/courses">Courses</Link>
       <Link href="/category/development/mobile-dev">Category</Link>
+      <div style={{ marginLeft: "auto", display: "flex", gap: "0.5rem" }}>
+        <Link
+          href="/signin"
+          className="rounded border border-purple-700 px-4 py-1.5 text-sm font-bold text-purple-700 hover:bg-purple-50"
+        >
+          Sign in
+        </Link>
+        <Link
+          href="/signup"
+          className="rounded bg-purple-700 px-4 py-1.5 text-sm font-bold text-white hover:bg-purple-800"
+        >
+          Sign up
+        </Link>
+      </div>
     </nav>
   );
 }
