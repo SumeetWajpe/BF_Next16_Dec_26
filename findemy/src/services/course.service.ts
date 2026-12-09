@@ -1,10 +1,12 @@
 import { resolve } from "path";
 import { Course } from "../types/course.type";
+import { cacheLife } from "next/cache";
 
 const API_URL = "http://localhost:3030";
 
 export async function getCourses(): Promise<Course[]> {
   "use cache";
+  cacheLife("minutes");
   // make an API call ()
   // fetch(url)
   //if(res-> ok) return json()
