@@ -22,7 +22,7 @@
     },
     {
       "id": "3",
-      "title": "Tailwind CSS Crash Course",
+      "title": "Tailwind CSS Course",
       "rating": 4.5,
       "likes": 780,
       "instructor": "Sneha Kulkarni",
@@ -69,6 +69,26 @@
       "likes": 0,
       "imageUrl": "https://picsum.photos/seed/Observability/640/360",
       "id": "0ccJ5uBRVZw"
+    },
+    {
+      "title": "k8s",
+      "instructor": "Sumeet Wajpe",
+      "price": 700,
+      "description": "gfgfgfgfgf",
+      "rating": 0,
+      "likes": 0,
+      "imageUrl": "https://picsum.photos/seed/k8s/640/360",
+      "id": "5pZvm2OHR98"
+    },
+    {
+      "title": "F#",
+      "instructor": "Sumeet Wajpe",
+      "price": 333,
+      "description": "fdffdf",
+      "rating": 0,
+      "likes": 0,
+      "imageUrl": "https://picsum.photos/seed/F%23/640/360",
+      "id": "g3j8GzJOHws"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

@@ -4,11 +4,14 @@ import { Course } from "../types/course.type";
 const API_URL = "http://localhost:3030";
 
 export async function getCourses(): Promise<Course[]> {
+  "use cache";
   // make an API call ()
   // fetch(url)
   //if(res-> ok) return json()
 
   // await new Promise(resolve => setTimeout(resolve, 2000)); // Just depicting skeleton
+  console.log("Fetching all courses from API");
+
   const res = await fetch(`${API_URL}/courses`);
   if (!res.ok) {
     throw new Error("Failed to fetch courses !");
@@ -17,6 +20,9 @@ export async function getCourses(): Promise<Course[]> {
 }
 
 export async function getCourseById(id: string): Promise<Course | undefined> {
+  "use cache";
+  console.log("Fetching " + id + " course from API");
+
   const res = await fetch(`${API_URL}/courses/${id}`);
 
   if (res.status === 404) {

@@ -1,5 +1,6 @@
 "use server";
 
+import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 
 const API_URL = "http://localhost:3030";
@@ -47,5 +48,6 @@ export async function addCourse(
     }),
   });
 
+  revalidatePath("/courses", "layout");
   redirect("/courses");
 }
