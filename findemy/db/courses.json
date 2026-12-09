@@ -14,7 +14,7 @@
       "id": "2",
       "title": "TypeScript Essentials",
       "rating": 4.6,
-      "likes": 952,
+      "likes": 954,
       "instructor": "Rahul Mehta",
       "price": 399,
       "description": "TypeScript adds a type system on top of JavaScript so you can catch mistakes before your code ever runs. This course explains the essentials in plain language with short, practical examples. You will start with basic types, type inference and union types, then move on to interfaces and type aliases for describing the shape of your data. We look at functions, optional and default parameters, and how to type arrays and objects safely. Generics are introduced gradually, so you understand why they exist before writing your own. You will also learn about narrowing, utility types such as Partial and Pick, and how to configure tsconfig for a real project. Finally, we apply everything to a React codebase, so you leave ready to use TypeScript in your daily work.",
