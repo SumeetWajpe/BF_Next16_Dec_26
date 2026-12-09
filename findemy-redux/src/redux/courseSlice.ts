@@ -1,6 +1,5 @@
 import { createSlice, PayloadAction } from "@reduxjs/toolkit";
-import type {} from 
-  import { RootState } from "./store";
+import type { RootState } from "./store";
 export type Course = {
   id: string;
   title: string;
@@ -32,8 +31,9 @@ const courseSlice = createSlice({
   },
 });
 
-export const {incrementLikes} = courseSlice.actions;
-export const selectCourses = (state:RootState)=>state.courses.items;
-export const selectTotalLikes = (state:RootState) => state.courses.items.reduce((total,course)=> total + course.likes,0)
+export const { incrementLikes } = courseSlice.actions;
+export const selectCourses = (state: RootState) => state.courses.items;
+export const selectTotalLikes = (state: RootState) =>
+  state.courses.items.reduce((total, course) => total + course.likes, 0);
 
 export default courseSlice.reducer;
