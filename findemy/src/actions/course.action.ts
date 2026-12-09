@@ -1,6 +1,6 @@
 "use server";
 
-import { revalidatePath } from "next/cache";
+import { revalidatePath, updateTag } from "next/cache";
 import { redirect } from "next/navigation";
 
 const API_URL = "http://localhost:3030";
@@ -11,6 +11,7 @@ export async function updateLikes(id: string, likes: number) {
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ likes }),
   });
+  updateTag("courses");
 }
 
 export type FormState = {
@@ -48,6 +49,7 @@ export async function addCourse(
     }),
   });
 
-  revalidatePath("/courses", "layout");
+  //revalidatePath("/courses", "layout");
+  updateTag("courses");
   redirect("/courses");
 }

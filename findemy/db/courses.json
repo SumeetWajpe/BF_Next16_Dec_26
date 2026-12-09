@@ -4,7 +4,7 @@
       "id": "1",
       "title": "Next.js 16 for Beginners",
       "rating": 4.7,
-      "likes": 1200,
+      "likes": 1204,
       "instructor": "Anita Rao",
       "price": 499,
       "description": "Start building modern web applications with Next.js 16, the React framework used by teams of every size. This course begins with the App Router and shows how folders become routes, how pages and layouts fit together, and how nested layouts let you share headers and sidebars without repeating code. You will learn the difference between Server Components and Client Components, when to add the 'use client' directive, and how to keep most of your code on the server for faster pages. We cover dynamic routes, catch-all segments, loading and error states, and fetching data directly inside components. Along the way you will build a small course catalogue app step by step. By the end, you will be comfortable creating, structuring and deploying a real Next.js project with confidence.",
@@ -89,6 +89,16 @@
       "likes": 0,
       "imageUrl": "https://picsum.photos/seed/F%23/640/360",
       "id": "g3j8GzJOHws"
+    },
+    {
+      "title": "dsdsdsd",
+      "instructor": "dsds",
+      "price": 55,
+      "description": "dsdsdsdss",
+      "rating": 0,
+      "likes": 1,
+      "imageUrl": "https://picsum.photos/seed/dsdsdsd/640/360",
+      "id": "U4MSRvO2iVU"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"
