@@ -1,5 +1,7 @@
 "use server";
 
+import { redirect } from "next/navigation";
+
 const API_URL = "http://localhost:3030";
 
 export async function updateLikes(id: string, likes: number) {
@@ -10,11 +12,27 @@ export async function updateLikes(id: string, likes: number) {
   });
 }
 
-export async function addCourse(formData: FormData) {
+export type FormState = {
+  error: string;
+};
+
+export async function addCourse(
+  prevState: FormState,
+  formData: FormData,
+): Promise<FormState> {
   const title = formData.get("title") as string;
   const instructor = formData.get("instructor") as string;
-  const price = formData.get("price");
+  const price = Number(formData.get("price"));
   const description = formData.get("description") as string;
+
+  if (!title || !instructor || !description) {
+    return { error: "Please fill in the the fields !" };
+  }
+
+  if (price <= 0) {
+    return { error: "Price must be greater than 0." };
+  }
+
   await fetch(`${API_URL}/courses`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -28,4 +46,6 @@ export async function addCourse(formData: FormData) {
       imageUrl: `https://picsum.photos/seed/${encodeURIComponent(title)}/640/360`,
     }),
   });
+
+  redirect("/courses");
 }

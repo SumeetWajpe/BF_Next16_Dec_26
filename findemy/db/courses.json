@@ -53,12 +53,22 @@
     {
       "title": "Kubernetes",
       "instructor": "Sumeet Wajpe",
-      "price": "3000",
-      "description": "akljsdnjsandjnsajdsn",
+      "price": 300,
+      "description": "kajsdjsjsndjsndsd",
       "rating": 0,
       "likes": 0,
       "imageUrl": "https://picsum.photos/seed/Kubernetes/640/360",
-      "id": "3SXLMzjddXQ"
+      "id": "dKyE41LIZO0"
+    },
+    {
+      "title": "Observability",
+      "instructor": "Sumeet Wajpe",
+      "price": 600,
+      "description": "dfdfdffd",
+      "rating": 0,
+      "likes": 0,
+      "imageUrl": "https://picsum.photos/seed/Observability/640/360",
+      "id": "0ccJ5uBRVZw"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"
