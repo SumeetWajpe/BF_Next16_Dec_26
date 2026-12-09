@@ -49,6 +49,16 @@
       "price": 549,
       "description": "Learn how to build reliable back-end services with Node.js and design REST APIs that front-end applications can depend on. The course starts with how Node.js works, including the event loop, modules and asynchronous code with promises and async/await. You will then create an API using Express, defining routes, handling requests and responses, and organising code into controllers and services. We cover validating input, returning helpful error messages, and using proper HTTP status codes. You will connect the API to a database, add authentication with JSON Web Tokens, and protect routes with middleware. Testing, logging and environment configuration are explained so your service is ready for production. By the end, you will have built and deployed a complete API for a course catalogue that you can connect to any front end.",
       "imageUrl": "https://picsum.photos/seed/nodeapi/640/360"
+    },
+    {
+      "title": "Kubernetes",
+      "instructor": "Sumeet Wajpe",
+      "price": "3000",
+      "description": "akljsdnjsandjnsajdsn",
+      "rating": 0,
+      "likes": 0,
+      "imageUrl": "https://picsum.photos/seed/Kubernetes/640/360",
+      "id": "3SXLMzjddXQ"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

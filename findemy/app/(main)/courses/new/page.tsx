@@ -14,13 +14,13 @@ export default function NewCoursePage() {
         />
         <input
           type="text"
-          name="intructor"
+          name="instructor"
           placeholder="Course Instructor"
           className="w-full rounded border border-gray-300 p-3"
         />
         <input
           type="number"
-          name="title"
+          name="price"
           placeholder="Course Price"
           className="w-full rounded border border-gray-300 p-3"
         />

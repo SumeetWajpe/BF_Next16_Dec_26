@@ -16,6 +16,8 @@ export default function Header() {
     >
       <Link href="/">Home</Link>
       <Link href="/courses">Courses</Link>
+      <Link href="/courses/new">Add Course</Link>
+
       <Link href="/category/development/mobile-dev">Category</Link>
       <div style={{ marginLeft: "auto", display: "flex", gap: "0.5rem" }}>
         <Link
