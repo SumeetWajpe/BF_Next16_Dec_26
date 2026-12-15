@@ -1,4 +1,4 @@
-import { auth } from "@/auth";
+import { auth, signOut, signIn } from "@/auth";
 import Link from "next/link";
 import { connection } from "next/server";
 
@@ -14,7 +14,19 @@ export default async function Header() {
       <Link href="/my-learning">My learning</Link>
 
       <div className="ml-auto flex items-center gap-4">
-        {session ? <span> Hi, {session.user?.name}</span> : null}
+        {session ? (
+          <>
+            <span> Hi, {session.user?.name}</span>
+            <form
+              action={async () => {
+                "use server";
+                await signOut({ redirectTo: "/" });
+              }}
+            >
+              <button className="rounded border px-3 py-1">Sign Out</button>
+            </form>
+          </>
+        ) : null}
       </div>
     </header>
   );
