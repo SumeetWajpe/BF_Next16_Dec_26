@@ -24,7 +24,10 @@ const courseSlice = createSlice({
   reducers: {
     incrementLikes(state, action: PayloadAction<string>) {
       // biz logic
-      console.log("Within increment likes reducer !");
+      const course = state.items.find(c => c.id === action.payload);
+      if (course) {
+        course.likes++; // store is immutable but redux uses Immer
+      }
     },
     // addNewCourse
     // deleteCourse
