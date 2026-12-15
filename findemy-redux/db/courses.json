@@ -1,0 +1,7 @@
+{
+  "courses": [
+    { "id": "1", "title": "NextJS", "likes": 100 },
+    { "id": "2", "title": "React", "likes": 300 },
+    { "id": "3", "title": "Redux", "likes": 500 }
+  ]
+}
