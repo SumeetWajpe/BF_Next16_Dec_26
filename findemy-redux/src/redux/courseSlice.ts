@@ -31,17 +31,37 @@ export const fetchCourses = createAsyncThunk(
   },
 );
 
+// THUNK 2 : add one like and save it to the API
+export const incrementLikes = createAsyncThunk(
+  "courses/incrementLikes",
+  async (id: string, { getState }) => {
+    const state = getState() as RootState;
+    const course = state.courses.items.find(c => c.id === id);
+    const res = await fetch(`${API_URL}/courses/${id}`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ likes: course?.likes }),
+    });
+
+    if (!res.ok) {
+      throw new Error("Could not save likes ! ");
+    }
+
+    return (await res.json()) as Course;
+  },
+);
+
 const courseSlice = createSlice({
   name: "courses",
   initialState,
   reducers: {
-    incrementLikes(state, action: PayloadAction<string>) {
-      // biz logic
-      const course = state.items.find(c => c.id === action.payload);
-      if (course) {
-        course.likes++; // store is immutable but redux uses Immer
-      }
-    },
+    // incrementLikes(state, action: PayloadAction<string>) {
+    //   // biz logic
+    //   const course = state.items.find(c => c.id === action.payload);
+    //   if (course) {
+    //     course.likes++; // store is immutable but redux uses Immer
+    //   }
+    // },
     // addNewCourse
     // deleteCourse
   },
@@ -57,11 +77,26 @@ const courseSlice = createSlice({
       .addCase(fetchCourses.rejected, (state, action) => {
         state.status = "failed";
         state.error = action.error.message ?? "Something went wrong !";
+      })
+      .addCase(incrementLikes.pending, (state, action) => {
+        // optimistic update
+        const course = state.items.find(c => c.id === action.meta.arg);
+        if (course) {
+          course.likes++; // Immer
+        }
+      })
+      .addCase(incrementLikes.rejected, (state, action) => {
+        // saving failed - take the like back
+        const course = state.items.find(c => c.id === action.meta.arg);
+        if (course) {
+          course.likes--;
+        }
+        state.error = action.error.message ?? "Something went wrong !";
       });
   },
 });
 
-export const { incrementLikes } = courseSlice.actions;
+// export const { incrementLikes } = courseSlice.actions;
 export const selectCourses = (state: RootState) => state.courses.items;
 export const selectCoursesStatus = (state: RootState) => state.courses.status;
 export const selectCoursesError = (state: RootState) => state.courses.error;
