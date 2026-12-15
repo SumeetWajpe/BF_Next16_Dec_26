@@ -1,11 +1,34 @@
 "use client";
 
-import { incrementLikes, selectCourses } from "../redux/courseSlice";
+import { useEffect } from "react";
+import {
+  incrementLikes,
+  selectCourses,
+  selectCoursesError,
+  selectCoursesStatus,
+  fetchCourses,
+} from "../redux/courseSlice";
 import { useAppDispatch, useAppSelector } from "../redux/hooks";
 
 export default function CourseList() {
   const courses = useAppSelector(selectCourses);
   const dispatch = useAppDispatch();
+  const status = useAppSelector(selectCoursesStatus);
+  const error = useAppSelector(selectCoursesError);
+
+  useEffect(() => {
+    if (status == "idle") {
+      dispatch(fetchCourses());
+    }
+  }, [status, dispatch]);
+
+  if (status === "loading" || status === "idle") {
+    return <p className="text-gray-500">Loading courses...</p>;
+  }
+
+  if (status === "failed") {
+    return <p className="text-red-500">{error}</p>;
+  }
   return (
     <ul className="space-y-3">
       {courses.map(course => (
