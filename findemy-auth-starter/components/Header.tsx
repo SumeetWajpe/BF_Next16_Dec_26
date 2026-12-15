@@ -26,7 +26,18 @@ export default async function Header() {
               <button className="rounded border px-3 py-1">Sign Out</button>
             </form>
           </>
-        ) : null}
+        ) : (
+          <form
+            action={async () => {
+              "use server";
+              await signIn();
+            }}
+          >
+            <button className="rounded bg-purple-600 px-3 py-1 text-white">
+              Sign In
+            </button>
+          </form>
+        )}
       </div>
     </header>
   );
