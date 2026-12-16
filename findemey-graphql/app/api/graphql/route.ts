@@ -18,12 +18,25 @@ const schema = createSchema({
       courses: [Course]!
       course(id: ID!): Course
     }
+    type Mutation {
+      addCourse(title: String!, trainer: String!, price: Int!): Course!
+    }
   `,
   resolvers: {
     Query: {
       courses: () => coursesData,
       course: (_, args: { id: string }) =>
         coursesData.find(c => c.id === args.id),
+    },
+    Mutation: {
+      addCourse: (
+        _,
+        args: { title: string; trainer: string; price: number },
+      ) => {
+        const newCourse = { id: String(coursesData.length + 1), ...args };
+        coursesData.push(newCourse);
+        return newCourse;
+      },
     },
   },
 });
