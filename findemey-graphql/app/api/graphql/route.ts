@@ -16,11 +16,14 @@ const schema = createSchema({
     }
     type Query {
       courses: [Course]!
+      course(id: ID!): Course
     }
   `,
   resolvers: {
     Query: {
       courses: () => coursesData,
+      course: (_, args: { id: string }) =>
+        coursesData.find(c => c.id === args.id),
     },
   },
 });
