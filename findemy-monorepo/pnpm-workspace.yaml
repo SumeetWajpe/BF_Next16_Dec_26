@@ -1,0 +1,10 @@
+packages:
+  - "apps/*"
+  - "packages/*"
+
+allowBuilds:
+  sharp: false
+  unrs-resolver: false
+  "@newrelic/fn-inspect": false
+  core-js: false
+  protobufjs: false
